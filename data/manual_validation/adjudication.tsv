@@ -1,0 +1,10 @@
+id	field	manual	dataset	resolution	reason
+A09	removed	neviem	yes	dataset	merge commit 3498b8c28a: its first parent has ::set-output in build.yaml:20, the merge has none (GitHub shows no diff for merges, hence "neviem")
+A17	removed	neviem	yes	dataset	merge commit 53da073274: first parent has ::set-output in release.yml:82,85, the merge has none
+A24	removed	neviem	yes	dataset	merge commit 6cda357f05 (whole files rewritten): first parent has upload-artifact@v3 in main.yml:94, the merge only @v4.3.4
+D02	change_type	bump	adapt	dataset	artifact names made unique (dist -> dist-source, dist-${{ matrix.os }}-${{ matrix.arch }}): an adaptation v4 requires
+D03	change_type	bump	adapt	dataset	merge-multiple added to download-artifact: an adaptation v4 requires
+D03	trigger	targeted	breakage	dataset	merged from branch fix-ci ("Merge pull request #1084 from StanfordVL/fix-ci"), during the brownouts; borderline
+D06	trigger	targeted	incidental	dataset	PR "Support python 3.13" updates the whole build matrix; the artifact bump is part of that work
+D09	trigger	routine	targeted	manual	inner commit a2ee6ee "Update github action version" bumps every action, not only the artifact actions
+D12	trigger	breakage	deprecation	manual	inner commit be02346a "Fix PR Pipeline and Update github actions versions" reports a broken pipeline (2024-06-10, not caused by the artifact deprecation)

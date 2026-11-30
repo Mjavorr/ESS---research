@@ -1,0 +1,23 @@
+check	measure	value
+A	migrations checked	30
+A	confirmed by the checker	27
+A	unsure, confirmed in adjudication	3
+A	wrong	0
+A	precision	1.00
+B	authors checked	30
+B	badge Owner/Member/Collaborator	18
+B	... classified core by us	9
+B	badge Contributor	12
+B	... classified external by us	6
+B	agreement (badge with write role = core)	0.50
+B	kappa	0.00
+C	non-migrated pairs checked	14
+C	deprecated usage present	14
+C	precision	1.00
+D	change type: agreement	18/20
+D	change type: kappa	0.78
+D	trigger: agreement	14/18
+D	trigger: kappa	0.71
+D	problem: agreement	20/20
+D	problem: kappa	1.00
+D	dataset codes corrected after adjudication	2

@@ -47,7 +47,9 @@ Of the 498 repositories, 124 were exposed to at least one event: 90 to the artif
 \subsection{Validation}
 We developed the detection rules on a separate, hand-picked set of 90 popular repositories, checking every detected case against its diff and commit message.
 This revealed the problems the final rules address: commented-out lines, look-alike third-party actions, migrations that reach the default branch only through a merge, and repositories that mixed v2 and v3.
-\todo{Independent validation on the sample (manual\_validation.xlsx): A -- of 30 randomly sampled migrations, X removed the deprecated use as detected (precision); C -- of the 14 non-migrated pairs, Y still contained an active deprecated use in the collected snapshot; B -- agreement of the author classification with GitHub's author-association badge on 30 migrations.}
+We then checked the sample independently by hand, on cases not looked at during development, chosen at random with a fixed seed.
+All 30 checked migrations removed the last deprecated use as detected; three of them were merge commits, which GitHub displays without a diff, and we confirmed them in the repository history.
+All 14 pairs that never migrated still contained an active deprecated use in the collected snapshot.
 
 \section{Data Analysis}\label{sec:analysis}
 
@@ -85,7 +87,9 @@ We also record whether a bot initiated a change that a human finished.
 For every pair we collected the commit messages of the change and of the merge that brought it in, the workflow diff, follow-up commits to the same workflows within 30 days, and, for pairs that did not migrate, the remaining uses.
 We coded each pair along three dimensions (Table~\ref{tab:codebook}): the \emph{change type}, the \emph{trigger} stated in the messages, and the \emph{problems} visible in the material.
 The codes were derived inductively on the hand-picked set and then applied to all 147 pairs.
-\todo{Reliability of the RQ5 coding: who coded, and agreement (Cohen's kappa~\cite{cohen1960}) on the independently coded subset D of manual\_validation.xlsx.}
+To check the reliability of the coding, 20 randomly selected pairs were coded again independently with the codebook.
+The two codings agreed on 18 of 20 change types (Cohen's $\kappa = 0.78$~\cite{cohen1960}), 14 of 18 triggers ($\kappa = 0.71$) and all 20 problem codes ($\kappa = 1.00$).
+The disagreements were discussed against the commits; two triggers in the full coding were corrected as a result (data/manual\_validation/adjudication.tsv).
 
 \begin{table}[t]
 \caption{RQ5 codebook (abridged)}\label{tab:codebook}

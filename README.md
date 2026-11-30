@@ -138,6 +138,13 @@ Manual validation of 50 random exposed cases: detection correct in all 50. Two o
 repositories mixing v2 and v3 were judged by the v3 cutoff only; the scanner now applies each version
 group's own cutoff. Detection also covers minor tags (`@v3.1.3`) and commit pins of v1–v3.
 
+Independent manual check on new random cases (`data/manual_validation/`, summary in
+`results/validation_summary.tsv`, `python3 scripts/evaluate_validation.py data/manual_validation data/sample results`):
+30/30 migrations correct (3 merge commits confirmed in the history), 14/14 non-migrated pairs still
+contain the deprecated use, RQ5 re-coding of 20 pairs: κ = 0.78 (change type), 0.71 (trigger),
+1.00 (problem); two triggers corrected after adjudication (`adjudication.tsv`). Author roles agree
+with GitHub's author-association badge in only 15 of 30 cases (κ = 0.00), see limitations.
+
 **RQ3, which projects migrate in time** (`results/sample_rq3_*.tsv`; "in time" = before anything broke):
 
 - No project characteristic robustly predicts timely migration. Two associations are suggestive but
@@ -197,7 +204,8 @@ before any breakage and the `set-output` median is 51 days (`results/handpicked_
   later switched its default branch (e.g. expressjs/express from 4.x to 5.x), the migration date
   can be too late; in the hand-picked set such cases are corrected manually in `data/handpicked/validation.tsv`.
 - A fix authored on a development or maintenance branch counts only once it reaches the default branch.
-- Author roles are inferred from git history, not from GitHub's author association (the API is not
+- **Author roles disagree with GitHub's badges** (manual check B): 9 of 18 PR authors with an Owner/Member/
+  Collaborator badge were classified external. Author roles are inferred from git history, not from GitHub's author association (the API is not
   available to us): a core developer working from a fork with few commits may be labelled external.
   A branch inside the repository proves write access, a fork does not prove its absence.
 - `set-output` is only detected when used directly in workflow files, not inside third-party actions.

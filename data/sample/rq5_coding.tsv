@@ -52,7 +52,7 @@ gsantner/markor	artifact_v3	bump	breakage	none	"fixes CI build error" (v2.2.1)
 guysoft/octopi	artifact_v3	bump	targeted	none	v1
 guysoft/octopi	set_output	bump	incidental	none	part of a CI modernisation
 halfhp/androidplot	artifact_v3	bump	incidental	none	part of an Android SDK upgrade, about 19 months after the cutoff
-hbldh/bleak	artifact_v3	bump	targeted	none	v1
+hbldh/bleak	artifact_v3	bump	routine	none	v1
 hyperion-project/hyperion.ng	set_output	bump	incidental	none	part of a build cleanup
 iced-rs/iced	artifact_v3	bump	targeted	none	v1
 icsharpcode/codeconverter	artifact_v3	bump	routine	none
@@ -117,7 +117,7 @@ runatlantis/atlantis	set_output	bump	deprecation	none
 simonkagstrom/kcov	artifact_v3	bump	deprecation	none	"replace deprecated ones"
 slimevr/slimevr-tracker-esp	artifact_v3	bump	routine	none	adds Dependabot in the same PR
 StanfordVL/BEHAVIOR-1K	artifact_v3	adapt	breakage	incompatibility	branch "fix-ci" during the brownouts; merge-multiple on download
-steamgriddb/steam-rom-manager	artifact_v3	bump	deprecation	none	"Update deprecated actions calls"
+steamgriddb/steam-rom-manager	artifact_v3	bump	breakage	none	"Update deprecated actions calls"
 stellar/go	set_output	remove	incidental	none	unused docker push removed
 stripe/stripe-react-native	set_output	none		none
 sudara/pamplejuce	artifact_v3	bump	targeted	none
