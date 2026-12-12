@@ -1,11 +1,52 @@
 \section{Discussion}\label{sec:discussion}
 
 \subsection{Implications}
-\todo{For platform maintainers: warnings in logs move few projects, breakage (including brownouts) moves most; a withdrawn cutoff stalls migration. For project maintainers and tool builders: dependency bots matter before a deprecation, not during it.}
+
+\textbf{Warnings are cheap to ignore.}
+Both deprecations were announced months ahead and printed a warning in every affected run, yet only a third of the artifact-exposed projects migrated before something broke, and the announced dates themselves left no visible mark (RQ1).
+Migration followed the days on which workflows actually failed, both when v1/v2 broke two months later than announced and around the v3 brownouts.
+A warning in a CI log competes with everything else in a log that is usually read only when a job fails.
+For platform maintainers this suggests that the announced date matters less than the first failure, and that controlled failures such as brownouts are the part of a deprecation that moves projects.
+Brownouts also give projects a cheap, reversible version of the breakage: three of the four brownout migrations cite a failing build.
+
+\textbf{A withdrawn cutoff stalls migration.}
+For \so{}, projects started faster than for the artifact actions, but migration nearly stopped once the date was postponed without a new one (RQ2).
+One year after the notice, half of the exposed projects still used the deprecated command, and the projects that migrated away from both components took a median of about 300 days less for the enforced one.
+Postponing a cutoff may be necessary, but a postponement without a new date tells projects that the deprecation is no longer urgent; platforms that postpone could pair the postponement with a new date or with brownouts.
+
+\textbf{Bots act before a deprecation, maintainers after.}
+Dependency bots authored only 4 of 133 migrations, and none for \so{}, where no version bump helps (RQ4, RQ5).
+Their effect is visible earlier: by the time of the notice, most projects that used Dependabot for GitHub Actions had already moved to v4 and were never exposed (RQ3).
+For project maintainers, keeping actions up to date is thus the cheapest protection against an enforced deprecation, while deprecations that require editing a script remain manual work for maintainers, often pushed directly to the default branch.
+Tool builders could close this gap: a bot that rewrites \so{} into \texttt{\$GITHUB\_OUTPUT}, or a linter that fails on deprecated commands, would turn a warning that is easy to ignore into a change that is easy to accept.
+
+\textbf{Simple fixes are not always simple.}
+Most migrations were one-line replacements, but about one in seven artifact migrations (12 of 85) needed further changes because v4 behaves differently, and a few projects could not run the new actions in their build containers at all (RQ5).
+Announcements that list the behavior changes of the replacement, not only the new version number, would help these projects plan the work.
 
 \subsection{Threats to Validity}\label{sec:threats}
-\todo{Write out each item.
-\textbf{Construct}: exposure and migration are measured on the first-parent history of today's default branch (a later default-branch switch can delay the measured date); a fix on another branch counts only when merged; \so{} is detected only in workflow files, not inside third-party actions; brownouts lasted hours, so a migration on a brownout day may precede the failure; author roles are inferred from git history, not from GitHub's author association.
-\textbf{Internal}: the two events differ in period, component and fix effort, not only in their ending; the within-repository comparison controls for the project but not for the period; non-migrants are censored.
-\textbf{External}: established, collaborative projects only (SEART thresholds); two events of one platform.
-\textbf{Reliability}: RQ5 codes are qualitative; detection validated manually; scripts and data are public and every result table is reproduced from them.}
+
+\textbf{Construct validity.}
+We measure exposure and migration on the first-parent history of today's default branch.
+A project that later switched its default branch, or that fixed the problem on another branch first, may receive a later migration date than the one on which its active branch was fixed.
+\so{} is detected only where it appears in files of the workflow directory, not inside third-party actions or scripts elsewhere in the repository, so some exposed projects are missed.
+The date on which v1/v2 started to fail is not documented; we use the first public failure report we found (6~September~2024), and enforcement may have started a few days earlier.
+The brownouts lasted one to eight hours, so a migration on a brownout day may precede the failure.
+For the artifact actions we measure exposure at the v3 notice; projects that dropped v1/v2 between the v1/v2 notice in February~2024 and that day, and used no v3, are not counted.
+Author roles rely on GitHub's author-association badge, which also shows Contributor for members of an organization whose membership is private; the share of contributors is therefore an upper bound.
+
+\textbf{Internal validity.}
+The two events differ not only in how they ended but also in period, in the component deprecated, and in the effort a migration requires (a version bump vs.\ an edit of a shell command).
+The comparison within the 18 repositories exposed to both controls for the project but not for the period or the effort.
+We therefore read RQ2 as consistent with an effect of enforcement, not as proof of it.
+Repositories that never migrated are censored at their last commit; censoring them at the collection date gives the same result.
+
+\textbf{External validity.}
+The sample consists of established, collaborative open-source projects (at least 500 stars, 10 contributors and 500 commits); smaller or personal repositories may react differently.
+Both events come from one platform and from a period of about two and a half years; other deprecations, such as Node.js runtime transitions, may follow other patterns.
+
+\textbf{Reliability.}
+The RQ5 codes are a qualitative judgment.
+A second, independent coding of 20 pairs agreed substantially with ours (Section~\ref{sec:analysis}), and the disagreements are documented.
+The detection of migrations and non-migrations was checked by hand on cases not used during development, without errors.
+All scripts, data, manual checks and adjudications are public, and every table and figure is regenerated from them.

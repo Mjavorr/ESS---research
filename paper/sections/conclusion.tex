@@ -1,6 +1,10 @@
 \section{Conclusion}\label{sec:conclusion}
 
-\todo{Summary of findings in three to four sentences and future work (more events, e.g. Node.js runtime transitions and runner image retirements; other CI platforms).}
+We compared how open-source projects responded to two GitHub Actions deprecations that ended differently: one enforced, with brownouts, and one announced and then withdrawn.
+Under the enforced cutoff most projects migrated only once their workflows failed, but almost all of them eventually did; under the withdrawn cutoff projects started earlier, but half of them still used the deprecated command a year after the notice.
+No project characteristic reliably predicted timely migration, the work was done by maintainers rather than bots, and most migrations were simple replacements, with a minority that needed further changes because the replacement behaved differently.
+For platforms, the results suggest that the first failure, not the announcement, is what moves projects, and that a withdrawn cutoff should come with a new date.
+Future work could extend the comparison to other deprecations of the same platform, such as the transitions between Node.js runtimes and the retirement of runner images, and to other CI services.
 
 \section*{Data Availability}
-The scripts, the sample, all intermediate data and the result tables are available at \url{https://github.com/Mjavorr/ESS---research}. \todo{Archive a tagged release (e.g. on Zenodo) and cite its DOI.}
+The scripts, the sample, all intermediate data, the manual checks and the result tables are available at \url{https://github.com/Mjavorr/ESS---research}.

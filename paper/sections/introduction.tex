@@ -1,9 +1,24 @@
 \section{Introduction}\label{sec:intro}
 
-\todo{Written after the results. Planned content:
-(1) GitHub Actions is the dominant CI service; workflows depend on platform components that GitHub maintains and periodically deprecates.
-(2) Platforms must choose how to end support: warn, break, or warn and then withdraw; little is known about how projects respond.
-(3) We treat two GitHub deprecations with different endings as natural experiments.
-(4) Data and approach in one sentence.
-(5) Main findings (three bullets with numbers).
-(6) Contributions and replication package.}
+GitHub Actions has become the dominant continuous integration (CI) service for projects hosted on GitHub; by January~2022, 43.9\% of 68K studied repositories used it~\cite{decan2022}.
+A workflow does not run in isolation: it calls actions maintained by GitHub, such as \texttt{actions/upload-artifact}, and uses workflow commands that the runner interprets, such as \texttt{::set-output}.
+When GitHub retires such a component, every project that still uses it must change its workflows, whether or not it planned to.
+
+A platform can end a deprecation in different ways.
+It can warn and then enforce the cutoff, so that old workflows fail; it can enforce it gradually with \emph{brownouts}, short planned failures before the final date; or it can announce a cutoff and then withdraw it.
+Each choice shifts work and risk between the platform and its users, but little is known about how projects actually respond.
+Studies of API deprecation show that clients often react late or not at all~\cite{robbes2012,sawant2018}, and studies of GitHub Actions show that workflows often use outdated actions~\cite{decan2023}, yet none compares deprecations of the same platform that ended differently.
+
+GitHub provides two such deprecations.
+The artifact actions v1--v3 were deprecated in 2024 and were switched off, v3 after three brownouts.
+The \so{} and \texttt{save-state} workflow commands were deprecated in October~2022 with a cutoff on 31~May~2023, which GitHub postponed indefinitely eight weeks after it had passed.
+We use the two events as a natural contrast and ask when projects migrate (RQ1), how the ending of a deprecation affects the speed and extent of migration (RQ2), which projects migrate in time (RQ3), who migrates (RQ4), and how they migrate and what goes wrong (RQ5).
+
+We study a random sample of 498 established open-source repositories, 124 of which were exposed to at least one of the deprecations, and reconstruct from their full git history when each project stopped using the deprecated component, who made the change, and what it involved.
+Our main findings are:
+\begin{itemize}
+\item Warnings alone moved a minority. For the enforced deprecation, 57\% of the exposed projects migrated only after their CI had broken, and migrations followed the days of actual failure rather than the announced dates.
+\item The enforced cutoff led to faster and more complete migration than the withdrawn one: 85\% vs.\ 49\% of the exposed projects had migrated a year after the notice, and the difference holds within projects exposed to both.
+\item Migrations are manual work of maintainers. Dependency bots authored 4 of 133 migrations; their effect shows earlier, by keeping projects off old versions before a deprecation.
+\end{itemize}
+We make the scripts, data and manual checks available for replication (Section~\ref{sec:conclusion}).

@@ -1,7 +1,22 @@
 \section{Related Work}\label{sec:related}
 
-\todo{Three strands, each closing with how this study differs.
-(1) Use and evolution of GitHub Actions: Kinsman et al.~\cite{kinsman2021}; Decan et al. on outdated workflows~\cite{decan2023}; studies of workflow evolution and maintenance (to collect).
-(2) API deprecation and how developers react to it: Robbes et al. (Smalltalk), Hora et al., Sawant et al. (Java) (to collect).
-(3) Dependency updates and bots: Dependabot and Renovate studies (to collect).
-Gap: prior work treats deprecation-driven changes as a side finding or studies library APIs; none compares how the ending of a platform deprecation (enforced or withdrawn) shapes migration.}
+\textbf{GitHub Actions and its maintenance.}
+Early studies described the adoption of GitHub Actions and its effect on pull requests: Kinsman et al.\ found that only 0.7\% of active repositories had adopted it less than a year after its release~\cite{kinsman2021}, and Wessel et al.\ found it in 1,489 of the 5,000 most popular repositories two years later~\cite{wessel2023}.
+Decan et al.\ reported that 43.9\% of 68K repositories used workflows by January~2022 and analyzed which tasks they automate~\cite{decan2022}.
+Workflows also need maintenance.
+Valenzuela-Toledo and Bergel classified 222 workflow commits from ten repositories into eleven kinds of modification~\cite{valenzuela2022}, and later studied workflow maintenance in almost 200 mature projects, finding bug fixing and CI/CD improvement among its main drivers~\cite{valenzuela2024}.
+Rostami Mazrae et al.\ analyzed millions of workflow file versions and identified seven types of conceptual changes~\cite{rostami2026}.
+Closest to our topic, Decan et al.\ showed that Actions are updated frequently and that many workflows use outdated versions of them~\cite{decan2023}.
+These studies measure how workflows change or how far they lag behind; they do not single out changes forced by the platform, nor ask how the way a deprecation ends affects them.
+
+\textbf{Reactions to API deprecation and breaking changes.}
+Robbes et al.\ studied how the Squeak and Pharo ecosystems reacted to API deprecations over seven years and found that many clients reacted late or not at all~\cite{robbes2012}.
+Sawant et al.\ replicated and extended this study on more than 25,000 clients of five popular Java APIs and on JDK clients, and related the reactions to the deprecation policy of each API~\cite{sawant2018}.
+Bogart et al.\ showed that software ecosystems differ in how they make and coordinate breaking changes, and that these norms shift the cost of change between maintainers and users~\cite{bogart2021}.
+Our setting differs in two ways.
+The deprecated components are part of the platform on which every project runs its CI, not libraries a project chose; and the platform itself decides when the old behavior stops, which lets us compare an enforced with a withdrawn cutoff.
+
+\textbf{Dependency updates and bots.}
+Kula et al.\ found that 81.5\% of 4,600 Java projects kept outdated dependencies and that developers saw updates as extra work~\cite{kula2018}.
+Automated pull requests help: Mirhosseini and Parnin found that projects receiving them upgraded more often~\cite{mirhosseini2017}, and He et al.\ found that Dependabot reduces technical lag and that developers are receptive to its pull requests, while also identifying much room for improvement in such bots~\cite{he2023}.
+We look at the same tools from the side of a deprecation: whether projects that use them migrate in time, and whether the bots author the migrations.
