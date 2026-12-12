@@ -10,8 +10,8 @@ D09	trigger	routine	targeted	manual	inner commit a2ee6ee "Update github action v
 D12	trigger	breakage	deprecation	manual	inner commit be02346a "Fix PR Pipeline and Update github actions versions" reports a broken pipeline (2024-06-10, not caused by the artifact deprecation)
 B06	badge	Contributor	-	Owner	re-checked in author_badges.xlsx (E00a): PR #2416 by gsantner, badge Owner
 B29	badge	Contributor	-	bez PR	re-checked in author_badges.xlsx (E00b): commit pushed directly to master, no PR
-B04	badge	Contributor	-	bez PR	no PR reference, not a merge, committer = author (e965155651); same situation as B29
-B07	badge	Contributor	-	bez PR	no PR reference, not a merge, committer = author (c8f283ce5b); same situation as B29
-B16	badge	Contributor	-	bez PR	no PR reference, not a merge, committer = author (42ed9d99de); same situation as B29
-B19	badge	Contributor	-	bez PR	no PR reference, not a merge, committer = author (dbd82c3cc7); same situation as B29
+B04	badge	Contributor	-	bez PR	no PR reference, not a merge, committer = author (e965155651); same situation as B29; re-checked by hand: no PR
+B07	badge	Contributor	-	bez PR	no PR reference, not a merge, committer = author (c8f283ce5b); same situation as B29; re-checked by hand: no PR
+B16	badge	Contributor	-	Collaborator	re-checked by hand: the commit 42ed9d99de came through a pull request whose author has the badge Collaborator
+B19	badge	Contributor	-	bez PR	no PR reference, not a merge, committer = author (dbd82c3cc7); same situation as B29; re-checked by hand: no PR
 E099	badge	Contributor	-	Owner	the migration commit 9372ecb8f8 is by Zeno Rogue, owner of zenorogue/hyperrogue, inside PR #333 opened by iacore (Contributor); the role of the change author counts

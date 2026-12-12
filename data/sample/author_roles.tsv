@@ -9,8 +9,8 @@ airbnb/visx	set_output	451b6c5f94	B09	Member	hshoff	maintainer	core
 airbytehq/airbyte	artifact_v3	9177c79c48	E017	Member	pnilan	maintainer	core	
 airbytehq/airbyte	set_output	c4f6fdc932	B25	Member	"Aaron (""AJ"") Steers (aaronsteers)"	maintainer	core	
 alexta69/metube	set_output	7fa1fc7938	B29	bez PR	alexta69	maintainer	core	adjudicated: re-checked in author_badges.xlsx (E00b): commit pushed directly to master, no PR
-altair-graphql/altair	artifact_v3	42ed9d99de	B16	bez PR	imolorhe	maintainer	core	adjudicated: no PR reference, not a merge, committer = author (42ed9d99de); same situation as B29
-anrieff/libcpuid	artifact_v3	e965155651	B04	bez PR	TheTumultuousUnicornOfDarkness	maintainer	core	adjudicated: no PR reference, not a merge, committer = author (e965155651); same situation as B29
+altair-graphql/altair	artifact_v3	42ed9d99de	B16	Collaborator	imolorhe	maintainer	core	adjudicated: re-checked by hand: the commit 42ed9d99de came through a pull request whose author has the badge Collaborator
+anrieff/libcpuid	artifact_v3	e965155651	B04	bez PR	TheTumultuousUnicornOfDarkness	maintainer	core	adjudicated: no PR reference, not a merge, committer = author (e965155651); same situation as B29; re-checked by hand: no PR
 ardupilot/ardupilot	artifact_v3	72016df914	E096	Contributor	peterbarker	contributor	core	
 ardupilot/ardupilot	set_output	161d360dc3	E067	Contributor	khancyr	contributor	core	
 artifexsoftware/mupdf	artifact_v3	eac0ffd2dc	E078	bez PR		maintainer	core	
@@ -41,7 +41,7 @@ facebook/mvfst	artifact_v3	427d8ec34a	E022	bez PR		maintainer	core
 fairy-stockfish/fairy-stockfish	artifact_v3	c2b61bb161	E072	Contributor	yjf2002ghty	contributor	core	
 fenics/dolfinx	set_output	d88b0dce9e	E084	Member	jhale	maintainer	core	
 fiduswriter/fiduswriter	artifact_v3	217e5d2533	E066	Member	johanneswilm	maintainer	core	
-flxzt/rnote	artifact_v3	c8f283ce5b	B07	bez PR	Kneemund	maintainer	external	adjudicated: no PR reference, not a merge, committer = author (c8f283ce5b); same situation as B29
+flxzt/rnote	artifact_v3	c8f283ce5b	B07	bez PR	Kneemund	maintainer	external	adjudicated: no PR reference, not a merge, committer = author (c8f283ce5b); same situation as B29; re-checked by hand: no PR
 getsentry/sentry	artifact_v3	1c1656e8a5	E045	Member	rbro112	maintainer	core	
 getsentry/sentry	set_output	efae4c9d9b	E036	Contributor	asottile-sentry	contributor	core	
 getsentry/sentry-native	artifact_v3	65446506fd	E082	Member	markushi	maintainer	external	
@@ -114,7 +114,7 @@ stellar/go	set_output	9308f95310	E021	Contributor	2opremio	contributor	core	stel
 sudara/pamplejuce	artifact_v3	6c1c126e59	E089	Owner	sudara	maintainer	core	
 surgioproject/surgio	set_output	da52198f99	E035	bez PR		maintainer	core	
 tencent/puerts	artifact_v3	ca23fda0f1	E034	bez PR		maintainer	core	
-thephpleague/csv	set_output	dbd82c3cc7	B19	bez PR	nyamsprod	maintainer	core	adjudicated: no PR reference, not a merge, committer = author (dbd82c3cc7); same situation as B29
+thephpleague/csv	set_output	dbd82c3cc7	B19	bez PR	nyamsprod	maintainer	core	adjudicated: no PR reference, not a merge, committer = author (dbd82c3cc7); same situation as B29; re-checked by hand: no PR
 tidyverse/dtplyr	artifact_v3	564fccceb8	B22	Member	hadley	maintainer	external	
 timber/timber	set_output	a0529a1cd6	E091	Member	nlemoine	maintainer	core	PR do vetvy 2.x.
 tlecomte/friture	artifact_v3	2ba32e6f54	E048	Owner	tlecomte	maintainer	core	

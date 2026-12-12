@@ -177,7 +177,7 @@ all 129 human migrations (`data/manual_validation/manual_validation.xlsx` sheet 
 `author_badges.xlsx`, adjudications in `adjudication.tsv`, combined by
 `python3 scripts/build_author_roles.py data/manual_validation data/sample` into
 `data/sample/author_roles.tsv`): maintainer = Owner/Member/Collaborator or a direct push without a PR
-(42 of 129); contributor = Contributor/First-time contributor (an upper bound: private organisation
+(41 of 129); contributor = Contributor/First-time contributor (an upper bound: private organisation
 members also show as Contributor). Bots by name. The git-history heuristic of `extract_features.py`
 (`author_kind`) agreed with the badges in only 74% of the cases (κ = 0.14) and is not used.
 
