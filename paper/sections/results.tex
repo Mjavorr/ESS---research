@@ -122,31 +122,31 @@ Dependency bots thus act \emph{before} a deprecation, by keeping projects off ou
 \subsection{RQ4: Who migrates?}\label{sec:rq4}
 
 Table~\ref{tab:authors} shows who authored the change that removed the last deprecated use.
-Core maintainers did most of the work: 74\% of the artifact migrations and 94\% of the \so{} migrations.
+Maintainers did most of the work: 79\% of the artifact migrations and 75\% of the \so{} migrations; 42 of the 129 human migrations were pushed directly to the default branch without a pull request.
 Bots authored only 4 artifact migrations, all of them version bumps made before anything broke, and no \so{} migration, which a version bump cannot fix.
-External contributors authored 21\% of the artifact migrations.
-Their share was higher before anything broke (30\%) than after the cutoff (16\%): when CI failed, maintainers fixed it themselves.
+Contributors without a maintainer badge authored 16\% of the artifact migrations and 25\% of the \so{} migrations.
+Their share was higher before anything broke than afterwards (artifact: 20\% vs.\ 12\% after the cutoff; \so{}: 32\% vs.\ 17\% after the cutoff date), but neither difference is significant (Fisher's exact test, $p = 0.21$ and $p = 0.33$).
 
 \begin{table}[t]
-\caption{RQ4: Author of the migration}\label{tab:authors}
+\caption{RQ4: Author of the migration (GitHub author-association badge)}\label{tab:authors}
 \centering\footnotesize
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-\textbf{Event / phase} & \textbf{n} & \textbf{Bot} & \textbf{Core} & \textbf{External} \\
+\textbf{Event / phase} & \textbf{n} & \textbf{Bot} & \textbf{Maint.} & \textbf{Contrib.} \\
 \midrule
-\textit{Artifact actions} & 85 & 4 (5\%) & 63 (74\%) & 18 (21\%) \\
-\quad before any breakage & 30 & 4 & 17 & 9 \\
-\quad during the brownouts & 4 & 0 & 3 & 1 \\
-\quad after the cutoff & 51 & 0 & 43 & 8 \\
+\textit{Artifact actions} & 85 & 4 (5\%) & 67 (79\%) & 14 (16\%) \\
+\quad before any breakage & 30 & 4 & 20 & 6 \\
+\quad during the brownouts & 4 & 0 & 2 & 2 \\
+\quad after the cutoff & 51 & 0 & 45 & 6 \\
 \midrule
-\textit{\so{}} & 48 & 0 (0\%) & 45 (94\%) & 3 (6\%) \\
-\quad before the announced cutoff & 25 & 0 & 25 & 0 \\
-\quad after the cutoff date & 23 & 0 & 20 & 3 \\
+\textit{\so{}} & 48 & 0 (0\%) & 36 (75\%) & 12 (25\%) \\
+\quad before the announced cutoff & 25 & 0 & 17 & 8 \\
+\quad after the cutoff date & 23 & 0 & 19 & 4 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\finding{4}{Migrations are maintenance work done by core maintainers. Bots contributed almost nothing once a project was exposed, and external contributors helped mostly before anything broke.}
+\finding{4}{Migrations are maintenance work done by maintainers, often pushed straight to the default branch. Bots contributed almost nothing once a project was exposed; contributors without a maintainer role authored a fifth of the migrations, somewhat more often before anything broke.}
 
 \subsection{RQ5: How do projects migrate, and what goes wrong?}\label{sec:rq5}
 

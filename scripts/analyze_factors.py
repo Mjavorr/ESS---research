@@ -12,8 +12,11 @@ RQ3
   - Cox proportional-hazards model of time to migration (censoring as in RQ1/RQ2) with
     few covariates: about one per ten migrations.
 RQ4
-  - who authored the change: bot, core maintainer or external contributor,
-    overall and per phase; how many changes a bot initiated.
+  - who authored the change, overall and per phase; how many changes a bot initiated.
+    Roles come from author_roles.tsv next to the features (GitHub author-association badges
+    recorded by hand, build_author_roles.py): bot, maintainer, contributor. Without that file
+    the git-based heuristic of extract_features.py is used (bot, core, external); it agreed
+    poorly with the badges (data/manual_validation), so the paper uses the badges.
 
 Usage:
   python3 scripts/analyze_factors.py <scan.tsv> <features.tsv> <out_dir> <label> [collection_date]
@@ -102,18 +105,29 @@ def main(scan, features, out_dir, label, collection="2026-10-28"):
                                      "hazard ratio", "95% CI", "p"], crows)
 
     # ---------------- RQ4: who migrates
+    roles_path = os.path.join(os.path.dirname(features), "author_roles.tsv")
+    if os.path.exists(roles_path):
+        roles = {(r["repo"], r["event"]): r["role"] for r in
+                 csv.DictReader(open(roles_path, encoding="utf-8"), delimiter="\t")}
+        kinds = ("bot", "maintainer", "contributor")
+        for x in data:
+            if x["observed"]:
+                x["role"] = roles[(x["repo"], x["event"])]
+    else:
+        kinds = ("bot", "core", "external")
+        for x in data:
+            x["role"] = x["author_kind"]
     rrows = []
     for ev in EVENTS:
         d = [x for x in data if x["event"] == ev and x["observed"]]
         for ph in [None] + sorted({x["phase"] for x in d}):
             sub = [x for x in d if ph is None or x["phase"] == ph]
-            cnt = {k: sum(x["author_kind"] == k for x in sub) for k in ("bot", "core", "external")}
+            cnt = {k: sum(x["role"] == k for x in sub) for k in kinds}
             bi = sum(x["bot_initiated"] == "1" for x in sub)
             rrows.append([ev, ph or "all migrations", len(sub)]
-                         + [f"{cnt[k]} ({100 * cnt[k] / len(sub):.0f}%)" for k in ("bot", "core", "external")]
+                         + [f"{cnt[k]} ({100 * cnt[k] / len(sub):.0f}%)" for k in kinds]
                          + [bi])
-    write_tsv(f"{base}_rq4_authors.tsv", ["event", "phase", "migrations", "bot", "core", "external",
-                                         "bot_initiated"], rrows)
+    write_tsv(f"{base}_rq4_authors.tsv", ["event", "phase", "migrations", *kinds, "bot_initiated"], rrows)
 
     print(f"[{label}] RQ3 descriptive (timely vs not):")
     for r in drows:

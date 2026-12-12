@@ -1,0 +1,134 @@
+repo	event	change_commit	sheet_id	badge	pr_author_login	role	heuristic_role	note
+OWASP/pytm	artifact_v3	0c8f23c4fe	E085	bez PR		maintainer	core	
+StanfordVL/BEHAVIOR-1K	artifact_v3	930be38c2b	E011	Member	cgokmen	maintainer	core	
+academysoftwarefoundation/openfx	artifact_v3	3aa2b55222	E040	bez PR		maintainer	core	
+actions/cache	set_output	04b13caea4	E074	Contributor	jongwooo	contributor	core	
+aio-libs/aiokafka	artifact_v3	f6c79a086f	E049	Collaborator	ods	maintainer	core	
+aio-libs/aiokafka	set_output	00964835eb	E062	Collaborator	ods	maintainer	core	PR otvoril ods, nie Denis Otkidach (autor commitu).
+airbnb/visx	set_output	451b6c5f94	B09	Member	hshoff	maintainer	core	
+airbytehq/airbyte	artifact_v3	9177c79c48	E017	Member	pnilan	maintainer	core	
+airbytehq/airbyte	set_output	c4f6fdc932	B25	Member	"Aaron (""AJ"") Steers (aaronsteers)"	maintainer	core	
+alexta69/metube	set_output	7fa1fc7938	B29	bez PR	alexta69	maintainer	core	adjudicated: re-checked in author_badges.xlsx (E00b): commit pushed directly to master, no PR
+altair-graphql/altair	artifact_v3	42ed9d99de	B16	bez PR	imolorhe	maintainer	core	adjudicated: no PR reference, not a merge, committer = author (42ed9d99de); same situation as B29
+anrieff/libcpuid	artifact_v3	e965155651	B04	bez PR	TheTumultuousUnicornOfDarkness	maintainer	core	adjudicated: no PR reference, not a merge, committer = author (e965155651); same situation as B29
+ardupilot/ardupilot	artifact_v3	72016df914	E096	Contributor	peterbarker	contributor	core	
+ardupilot/ardupilot	set_output	161d360dc3	E067	Contributor	khancyr	contributor	core	
+artifexsoftware/mupdf	artifact_v3	eac0ffd2dc	E078	bez PR		maintainer	core	
+belphemur/soundswitch	set_output	679c01c48e	E013	bez PR		maintainer	core	Commit priamo vo vetve dev.
+bitnami/sealed-secrets	artifact_v3	ec23dd3eac				bot	bot	
+bitnami/sealed-secrets	set_output	0634f9c843	E092	Contributor	josvazg	contributor	core	
+c7-game/prototype	artifact_v3	9fb9101813	E083	bez PR		maintainer	core	Commit vo vetve Development.
+carguo/gsy_github_app_flutter	artifact_v3	2a2cc79baf	E027	bez PR		maintainer	core	
+cherrypy/cherrypy	artifact_v3	25d7a16f2c	E016	bez PR		maintainer	core	
+cleverraven/cataclysm-dda	artifact_v3	93481e909a	E020	Member	kevingranade	maintainer	core	
+cleverraven/cataclysm-dda	set_output	4104d317d4	E061	Member	BrettDong	maintainer	core	
+codingcommons/typesafe-i18n	artifact_v3	c89bf827fc	B18	Member	benjaminstrasser	maintainer	external	
+cog-creators/red-discordbot	artifact_v3	22888f8014	B10	Member	Kowlin	maintainer	external	
+cog-creators/red-discordbot	set_output	0f20f15c26	E098	Member	Jackenmen	maintainer	core	
+conventional-changelog/conventional-changelog	set_output	557d74edf5	B30	Member	dangreen	maintainer	core	
+cyberbotics/webots_ros2	artifact_v3	4f63238bc6	B28	Contributor	MNikoliCC	contributor	external	
+dani-garcia/vaultwarden	set_output	b010dde661	E041	Collaborator	BlackDex	maintainer	core	
+datadog/dd-trace-js	artifact_v3	8490eae520	E053	Contributor	uurien	contributor	core	
+datadog/dd-trace-js	set_output	e84c8e4f10	E043	Contributor	Qard	contributor	core	
+dflook/terraform-github-actions	set_output	cc252bddc3	B21	Owner	dflook	maintainer	core	
+dlsc-software-consulting-gmbh/gemsfx	artifact_v3	7076e598b9	E087	bez PR		maintainer	core	
+draios/sysdig-inspect	artifact_v3	51eaa36112	B13	Contributor	therealbobo	contributor	external	
+dyninst/dyninst	artifact_v3	e979c81711	E023	Contributor	kupsch	contributor	core	
+effector/effector	artifact_v3	a07a3b9b71	B14	Member	zerobias	maintainer	core	
+elastic/apm-agent-java	artifact_v3	9a12b98ee9	B24	Member	reakaleek	maintainer	external	
+eraser-dev/eraser	set_output	c55d81b7c0	E068	Contributor	pmengelbert	contributor	core	
+facebook/mvfst	artifact_v3	427d8ec34a	E022	bez PR		maintainer	core	
+fairy-stockfish/fairy-stockfish	artifact_v3	c2b61bb161	E072	Contributor	yjf2002ghty	contributor	core	
+fenics/dolfinx	set_output	d88b0dce9e	E084	Member	jhale	maintainer	core	
+fiduswriter/fiduswriter	artifact_v3	217e5d2533	E066	Member	johanneswilm	maintainer	core	
+flxzt/rnote	artifact_v3	c8f283ce5b	B07	bez PR	Kneemund	maintainer	external	adjudicated: no PR reference, not a merge, committer = author (c8f283ce5b); same situation as B29
+getsentry/sentry	artifact_v3	1c1656e8a5	E045	Member	rbro112	maintainer	core	
+getsentry/sentry	set_output	efae4c9d9b	E036	Contributor	asottile-sentry	contributor	core	
+getsentry/sentry-native	artifact_v3	65446506fd	E082	Member	markushi	maintainer	external	
+goosemod/openasar	artifact_v3	ef44708496	E004	bez PR		maintainer	core	
+gradle/gradle	set_output	a27aaffe12	B08	Contributor	jongwooo	contributor	external	
+gsantner/markor	artifact_v3	ea066b6ac9	B06	Owner	gsantner	maintainer	core	adjudicated: re-checked in author_badges.xlsx (E00a): PR #2416 by gsantner, badge Owner
+guysoft/octopi	artifact_v3	0cf9e406c3	E008	bez PR		maintainer	core	Commit priamo vo vetve devel.
+guysoft/octopi	set_output	b5b98e2432	E079	Owner	guysoft	maintainer	core	
+halfhp/androidplot	artifact_v3	11f9fc43fc	E044	Owner	halfhp	maintainer	external	
+hbldh/bleak	artifact_v3	a2ee6eeb13	E037	Contributor	cdce8p	contributor	core	Commit pochádza z PR #1640 (cdce8p = Marc Mueller). Uvedený #1652 je release PR od dlech (Collaborator), ktorý commit len preniesol do master.
+hyperion-project/hyperion.ng	set_output	06091b0786	E051	bez PR		maintainer	core	
+iced-rs/iced	artifact_v3	44235f0c0b	E055	bez PR		maintainer	core	
+icsharpcode/codeconverter	artifact_v3	ccbd778cd1	E093	bez PR		maintainer	core	
+izhangzhihao/intellij-rainbow-brackets	artifact_v3	1953e6c184	E086	bez PR		maintainer	core	Rovnaký commit ako E009 (vetva 2022.3).
+izhangzhihao/intellij-rainbow-brackets	set_output	1953e6c184	E009	bez PR		maintainer	core	Commit vo vetve 2022.3, bez PR. Rovnaký commit ako E086.
+jmerle/competitive-companion	set_output	2309077043	E070	bez PR		maintainer	core	
+jnwatson/py-lmdb	artifact_v3	93c0cc4a29	B27	Owner	jnwatson	maintainer	core	
+johnnymorganz/stylua	artifact_v3	5a550e1e22	E095	bez PR		maintainer	core	
+jscutlery/semver	set_output	74db148ad1	E081	bez PR		maintainer	core	
+k4yt3x/video2x	artifact_v3	a7952fc493	E094	Owner	k4yt3x	maintainer	external	
+k4yt3x/video2x	set_output	cd2006b4d9	E054	Owner	k4yt3x	maintainer	core	
+klembot/twinejs	artifact_v3	6e7c60d9e8	E007	Owner	klembot	maintainer	core	
+kubernetes-client/csharp	artifact_v3	4b19366e72	E025	Member	tg123	maintainer	core	
+lgug2z/komorebi	set_output	58d3086615	E080	bez PR		maintainer	core	
+lightspark/lightspark	set_output	5cf06f5cb6	E058	bez PR		maintainer	core	
+liji32/sameboy	artifact_v3	e76088cde2	E071	bez PR		maintainer	core	
+lincolnloop/python-qrcode	artifact_v3	74da737430	E057	bez PR		maintainer	external	
+linux-surface/linux-surface	artifact_v3	4b678ad16e	E002	bez PR		maintainer	core	"Commit ""Update actions"" priamo v master."
+locustio/locust	set_output	59d7cee486	E010	bez PR		maintainer	core	
+lucide-icons/lucide	artifact_v3	3c23331e9e	B17	Member	ericfennis	maintainer	core	
+lucide-icons/lucide	set_output	7c8f898893	B12	Member	ericfennis	maintainer	core	
+maximegmd/cyberenginetweaks	artifact_v3	82a0885a0c	E029	Owner	maximegmd	maintainer	core	
+mcneel/rhino3dm	artifact_v3	49a682dd35	E059	Member	fraguada	maintainer	core	
+mcneel/rhino3dm	set_output	830ba551ab	E060	bez PR		maintainer	core	Commit priamo vo vetve 9.x.
+mermaid-js/mermaid	artifact_v3	f476a7566c				bot	bot	
+mhammond/pywin32	artifact_v3	373bb5cfad	E042	Collaborator	Avasam	maintainer	core	
+microsoft/vcpkg-tool	artifact_v3	13451b9168	E046	Member	BillyONeal	maintainer	core	
+mlocati/docker-php-extension-installer	artifact_v3	4e8a3a3ff2	E056	bez PR		maintainer	core	
+mlomb/chat-analytics	artifact_v3	f6a3008f73	E005	bez PR		maintainer	core	
+moov-io/iso8583	artifact_v3	05749a4966				bot	bot	
+moov-io/iso8583	set_output	15f915bfb2	E015	bez PR		maintainer	core	
+mthom/scryer-prolog	artifact_v3	b74c8139d1	E001	Contributor	Skgland	contributor	core	
+mwouts/jupytext	artifact_v3	070ba88715	B02	Collaborator	mahendrapaipuri	maintainer	external	
+neo4j/graphql	set_output	acaf80c7d9	E012	Contributor	mjfwebb	contributor	core	
+obgm/libcoap	artifact_v3	e599e25d6e	E003	Collaborator	mrdeep1	maintainer	core	PR #1378 do vetvy develop.
+oetiker/rrdtool-1.x	artifact_v3	9f6c6cc0d4	E076	Collaborator	c72578	maintainer	core	
+oetiker/rrdtool-1.x	set_output	9c70e40d4d	E050	Owner	oetiker	maintainer	core	
+openedx/edx-platform	artifact_v3	e428dd4511	E039	Member	irtazaakram	maintainer	core	
+openedx/edx-platform	set_output	41bc954975	E065	Contributor	huniafatima-99	contributor	external	
+opensumi/core	artifact_v3	5472a76aa5	E018	Member	Aaaaash	maintainer	core	
+opentracing-contrib/nginx-opentracing	set_output	37ca1a976c	E063	Member	lucacome	maintainer	core	
+panda-re/panda	artifact_v3	fda98c7d2b	E069	Contributor	AndrewFasano	contributor	core	PR do vetvy dev.
+pencil2d/pencil	artifact_v3	5f11eac302	E032	bez PR		maintainer	core	
+pfrest/pfSense-pkg-RESTAPI	artifact_v3	59f8823420				bot	bot	
+pinterest/gestalt	artifact_v3	998d43e131	B11	Member	jackhsu978	maintainer	external	
+plank/laravel-mediable	set_output	e57f545735	E075	Collaborator	frasmage	maintainer	core	
+pocoproject/poco	artifact_v3	269b3b4087	E097	Contributor	matejk	contributor	core	
+projectdiscovery/shuffledns	set_output	f3f73ab2fb	E014	Member	ehsandeep	maintainer	core	
+pycontribs/jira	set_output	c48951f601	B15	Member	ssbarnea	maintainer	external	
+python-poetry/poetry	set_output	5b10800e5e	B23	Member	mkniewallner	maintainer	core	
+qiskit/qiskit-aer	artifact_v3	4a6fd11a36	B20	Contributor	Gadi Aleksandrowicz (gadial)	contributor	external	
+relative-ci/bundle-stats	set_output	babc82cace	E038	Member	vio	maintainer	core	
+rethinkdb/rethinkdb	artifact_v3	a6c7cbc345	B03	Member	gabor-boros	maintainer	external	
+roslynpad/roslynpad	artifact_v3	3b958bbbd0	E073	bez PR		maintainer	core	
+runatlantis/atlantis	set_output	74aaa44083	E028	Member	nitrocode	maintainer	core	
+simonkagstrom/kcov	artifact_v3	41c568f696	B05	Contributor	williamdes	contributor	external	
+slimevr/slimevr-tracker-esp	artifact_v3	dbce4cb809	B26	Member	ButterscotchV	maintainer	external	
+steamgriddb/steam-rom-manager	artifact_v3	be02346ab2	E019	Contributor	MatthewGlenn	contributor	external	
+stellar/go	set_output	9308f95310	E021	Contributor	2opremio	contributor	core	stellar/go/pull/4670 vracia 404; PR je dnes v repozitári stellar/go-stellar-sdk (#4670).
+sudara/pamplejuce	artifact_v3	6c1c126e59	E089	Owner	sudara	maintainer	core	
+surgioproject/surgio	set_output	da52198f99	E035	bez PR		maintainer	core	
+tencent/puerts	artifact_v3	ca23fda0f1	E034	bez PR		maintainer	core	
+thephpleague/csv	set_output	dbd82c3cc7	B19	bez PR	nyamsprod	maintainer	core	adjudicated: no PR reference, not a merge, committer = author (dbd82c3cc7); same situation as B29
+tidyverse/dtplyr	artifact_v3	564fccceb8	B22	Member	hadley	maintainer	external	
+timber/timber	set_output	a0529a1cd6	E091	Member	nlemoine	maintainer	core	PR do vetvy 2.x.
+tlecomte/friture	artifact_v3	2ba32e6f54	E048	Owner	tlecomte	maintainer	core	
+tonihele/openkeeper	artifact_v3	b7c2655092	E088	Collaborator	Trass3r	maintainer	core	
+unicode-org/cldr	set_output	6267131493	E030	Member	srl295	maintainer	core	
+unifyai/ivy	artifact_v3	84d6e3bb4f	B01	Contributor	Sam-Armstrong	contributor	core	
+unifyai/ivy	set_output	560966a033	E006	Contributor	Sam-Armstrong	contributor	core	
+valyala/fasthttp	set_output	faf565e222	E024	Contributor	alexandear	contributor	core	
+ventoy/ventoy	artifact_v3	ee994a0569	E090	bez PR		maintainer	core	
+visgl/deck.gl	artifact_v3	2765083724	E033	Collaborator	donmccurdy	maintainer	core	
+visgl/deck.gl	set_output	5c1d0b0e8c	E031	Collaborator	Pessimistress	maintainer	core	
+weewx/weewx	artifact_v3	ad959463cd	E064	bez PR		maintainer	core	
+wojciechmula/pyahocorasick	artifact_v3	a707ecb708	E047	Collaborator	AyanSinhaMahapatra	maintainer	core	
+wp-graphql/wp-graphql-woocommerce	artifact_v3	2f3cef08b7	E026	Collaborator	kidunot89	maintainer	core	
+zdoom/raze	artifact_v3	e3a0ec65f7	E077	bez PR		maintainer	core	
+zenorogue/hyperrogue	artifact_v3	9372ecb8f8	E099	Owner	iacore	maintainer	core	Commit od Zeno Rogue je súčasťou PR #333, ktorý otvoril iacore; štítok patrí iacore.; adjudicated: the migration commit 9372ecb8f8 is by Zeno Rogue, owner of zenorogue/hyperrogue, inside PR #333 opened by iacore (Contributor); the role of the change author counts
+zeux/pugixml	artifact_v3	a340834408	E052	bez PR		maintainer	core	

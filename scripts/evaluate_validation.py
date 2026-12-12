@@ -79,6 +79,18 @@ def main():
             ["B", "agreement (badge with write role = core)",
              f"{sum(t == o for t, o in zip(truth, ours)) / len(b):.2f}"],
             ["B", "kappa", f"{kappa(truth, ours):.2f}"]]
+    # after the badges of all human migrations were recorded and adjudicated (author_roles.tsv)
+    roles_path = os.path.join(sdir, "author_roles.tsv")
+    if os.path.exists(roles_path):
+        rr = [r for r in csv.DictReader(open(roles_path, encoding="utf-8"), delimiter="\t")
+              if r["role"] != "bot"]
+        t = ["core" if r["role"] == "maintainer" else "external" for r in rr]
+        o = [r["heuristic_role"] for r in rr]
+        out += [["B+E", "human migrations with a recorded badge", len(rr)],
+                ["B+E", "maintainer by badge / classified core", f"{t.count('core')} / {o.count('core')}"],
+                ["B+E", "agreement of the git heuristic with the badges",
+                 f"{sum(a == b for a, b in zip(t, o)) / len(rr):.2f}"],
+                ["B+E", "kappa", f"{kappa(t, o):.2f}"]]
 
     # C: non-migrated repositories
     c = list(rows(wb["C_nemigrovane"]))

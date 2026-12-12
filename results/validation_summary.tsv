@@ -11,6 +11,10 @@ B	badge Contributor	12
 B	... classified external by us	6
 B	agreement (badge with write role = core)	0.50
 B	kappa	0.00
+B+E	human migrations with a recorded badge	129
+B+E	maintainer by badge / classified core	103 / 108
+B+E	agreement of the git heuristic with the badges	0.74
+B+E	kappa	0.14
 C	non-migrated pairs checked	14
 C	deprecated usage present	14
 C	precision	1.00

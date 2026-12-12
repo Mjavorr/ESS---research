@@ -79,8 +79,11 @@ We correct each family of p-values with Holm's method~\cite{holm1979} and check 
 \textbf{RQ4.}
 For each migration we identify the commit that removed the last deprecated use; when the migration reached the default branch through a merge, this is the commit inside the merge, not the merge itself.
 Its author is a \emph{bot} if the name identifies a dependency or automation bot (Dependabot, Renovate, GitHub Actions).
-A human author is a \emph{core maintainer} if, in the year before the migration, they authored at least 10 commits or at least 10\% of the default-branch commits (and at least 3), or authored a merge commit, or if the change was merged from a branch of the repository itself, which requires write access.
-Other authors are \emph{external contributors}.
+For human authors we use the author-association badge that GitHub shows on the pull request that brought the change, recorded by hand for every migration.
+The author is a \emph{maintainer} if the badge is Owner, Member or Collaborator, or if the commit was pushed to the default branch without a pull request, which requires write access; otherwise (Contributor, First-time contributor) the author is a \emph{contributor}.
+If the pull request was opened by someone other than the author of the change, the author of the change counts.
+GitHub also shows the Contributor badge for organization members whose membership is private, so the share of contributors is an upper bound on outside help.
+We first tried to infer roles from the git history alone (number of commits in the preceding year, authorship of merges, pull requests from branches of the repository); on the 129 human migrations this inference agreed with the badges in only 74\% of the cases (Cohen's $\kappa = 0.14$), mostly because members who contribute through squash-merged pull requests leave few traces in the history, so we do not use it.
 We also record whether a bot initiated a change that a human finished.
 
 \textbf{RQ5.}

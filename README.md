@@ -142,8 +142,9 @@ Independent manual check on new random cases (`data/manual_validation/`, summary
 `results/validation_summary.tsv`, `python3 scripts/evaluate_validation.py data/manual_validation data/sample results`):
 30/30 migrations correct (3 merge commits confirmed in the history), 14/14 non-migrated pairs still
 contain the deprecated use, RQ5 re-coding of 20 pairs: κ = 0.78 (change type), 0.71 (trigger),
-1.00 (problem); two triggers corrected after adjudication (`adjudication.tsv`). Author roles agree
-with GitHub's author-association badge in only 15 of 30 cases (κ = 0.00), see limitations.
+1.00 (problem); two triggers corrected after adjudication (`adjudication.tsv`). The git-based author
+roles agreed with GitHub's author-association badges in only 15 of 30 cases (κ = 0.00), so the badges
+were then recorded for all human migrations (RQ4).
 
 **RQ3, which projects migrate in time** (`results/sample_rq3_*.tsv`; "in time" = before anything broke):
 
@@ -163,17 +164,22 @@ with GitHub's author-association badge in only 15 of 30 cases (κ = 0.00), see l
 
 **RQ4, who migrates** (`results/sample_rq4_authors.tsv`):
 
-| | bot | core maintainer | external contributor |
+| | bot | maintainer | contributor |
 | --- | --- | --- | --- |
-| Artifact actions (85 migrations) | 4 (5%) | 63 (74%) | 18 (21%) |
-| … before any breakage (30) | 4 | 17 | 9 |
-| … after the cutoff (51) | 0 | 43 | 8 |
-| `set-output` (48 migrations) | 0 | 45 (94%) | 3 (6%) |
+| Artifact actions (85 migrations) | 4 (5%) | 67 (79%) | 14 (16%) |
+| … before any breakage (30) | 4 | 20 | 6 |
+| … after the cutoff (51) | 0 | 45 | 6 |
+| `set-output` (48 migrations) | 0 | 36 (75%) | 12 (25%) |
+| … before the announced cutoff (25) | 0 | 17 | 8 |
 
-Authors are classified from the default-branch history of the year before the migration: core if they
-authored ≥ 10 commits, ≥ 10% of all commits (and ≥ 3), or a merge commit, or if the change was merged
-from a branch of the repository itself; bots by name. For merge commits the author of the inner commit
-that removed a deprecated line is used.
+Roles come from the author-association badge GitHub shows on the pull request, recorded by hand for
+all 129 human migrations (`data/manual_validation/manual_validation.xlsx` sheet B and
+`author_badges.xlsx`, adjudications in `adjudication.tsv`, combined by
+`python3 scripts/build_author_roles.py data/manual_validation data/sample` into
+`data/sample/author_roles.tsv`): maintainer = Owner/Member/Collaborator or a direct push without a PR
+(42 of 129); contributor = Contributor/First-time contributor (an upper bound: private organisation
+members also show as Contributor). Bots by name. The git-history heuristic of `extract_features.py`
+(`author_kind`) agreed with the badges in only 74% of the cases (κ = 0.14) and is not used.
 
 **RQ5, how projects migrate and what goes wrong** (`results/sample_rq5_*.tsv`, codebook in `docs/rq5_codebook.md`):
 
@@ -204,10 +210,8 @@ before any breakage and the `set-output` median is 51 days (`results/handpicked_
   later switched its default branch (e.g. expressjs/express from 4.x to 5.x), the migration date
   can be too late; in the hand-picked set such cases are corrected manually in `data/handpicked/validation.tsv`.
 - A fix authored on a development or maintenance branch counts only once it reaches the default branch.
-- **Author roles disagree with GitHub's badges** (manual check B): 9 of 18 PR authors with an Owner/Member/
-  Collaborator badge were classified external. Author roles are inferred from git history, not from GitHub's author association (the API is not
-  available to us): a core developer working from a fork with few commits may be labelled external.
-  A branch inside the repository proves write access, a fork does not prove its absence.
+- Author roles rely on GitHub's author-association badge, which shows Contributor also for private
+  organisation members; the contributor share is an upper bound.
 - `set-output` is only detected when used directly in workflow files, not inside third-party actions.
 - Repositories that never migrated are censored at collection time, not treated as non-migrants.
 - The v3 brownouts lasted 1 to 8 hours each; a migration on a brownout day may still predate the failure.
