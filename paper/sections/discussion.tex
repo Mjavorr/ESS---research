@@ -2,25 +2,25 @@
 
 \subsection{Implications}
 
-\textbf{Warnings are cheap to ignore.}
+\textbf{Effect of warnings and failures.}
 Both deprecations were announced months ahead and printed a warning in every affected run, yet only a third of the artifact-exposed projects migrated before something broke, and the announced dates themselves left no visible mark (RQ1).
 Migration followed the days on which workflows actually failed, both when v1/v2 broke two months later than announced and around the v3 brownouts.
-A warning in a CI log competes with everything else in a log that is usually read only when a job fails.
-For platform maintainers this suggests that the announced date matters less than the first failure, and that controlled failures such as brownouts are the part of a deprecation that moves projects.
-Brownouts also give projects a cheap, reversible version of the breakage: three of the four brownout migrations cite a failing build.
+One possible explanation is that the warnings appear in CI logs, which developers often inspect only when a job fails.
+For platform maintainers, this suggests that actual failures, including controlled ones such as brownouts, prompt more migrations than the announced dates.
+Brownouts cause failures that last only a few hours; three of the four migrations during the brownouts mention a failing build.
 
-\textbf{A withdrawn cutoff stalls migration.}
+\textbf{Effect of the postponed cutoff.}
 For \so{}, projects started faster than for the artifact actions, but migration nearly stopped once the date was postponed without a new one (RQ2).
 One year after the notice, half of the exposed projects still used the deprecated command, and the projects that migrated away from both components took a median of about 300 days less for the enforced one.
-Postponing a cutoff may be necessary, but a postponement without a new date tells projects that the deprecation is no longer urgent; platforms that postpone could pair the postponement with a new date or with brownouts.
+A postponement without a new date may be read as a signal that the migration is no longer urgent. When a cutoff has to be postponed, announcing a new date or scheduling brownouts could reduce this effect.
 
-\textbf{Bots act before a deprecation, maintainers after.}
+\textbf{Role of dependency bots.}
 Dependency bots authored only 4 of 133 migrations, and none for \so{}, where no version bump helps (RQ4, RQ5).
-Their effect is visible earlier: by the time of the notice, most projects that used Dependabot for GitHub Actions had already moved to v4 and were never exposed (RQ3).
-For project maintainers, keeping actions up to date is thus the cheapest protection against an enforced deprecation, while deprecations that require editing a script remain manual work for maintainers, often pushed directly to the default branch.
-Tool builders could close this gap: a bot that rewrites \so{} into \texttt{\$GITHUB\_OUTPUT}, or a linter that fails on deprecated commands, would turn a warning that is easy to ignore into a change that is easy to accept.
+Their effect may come earlier: only 5 of the 90 exposed projects used Dependabot for GitHub Actions at the notice, which suggests that projects using it had mostly moved to v4 before (RQ3).
+For project maintainers, keeping actions up to date may thus be the cheapest protection against an enforced deprecation, while deprecations that require editing a script remain manual work for maintainers, often pushed directly to the default branch.
+Tool support could reduce this manual effort, for example through a bot that rewrites \so{} to \texttt{\$GITHUB\_OUTPUT} and proposes the change as a pull request, or a linter that reports deprecated commands as errors.
 
-\textbf{Simple fixes are not always simple.}
+\textbf{Migration effort.}
 Most migrations were one-line replacements, but about one in seven artifact migrations (12 of 85) needed further changes because v4 behaves differently, and a few projects could not run the new actions in their build containers at all (RQ5).
 Announcements that list the behavior changes of the replacement, not only the new version number, would help these projects plan the work.
 
@@ -38,7 +38,7 @@ Author roles rely on GitHub's author-association badge, which also shows Contrib
 \textbf{Internal validity.}
 The two events differ not only in how they ended but also in period, in the component deprecated, and in the effort a migration requires (a version bump vs.\ an edit of a shell command).
 The comparison within the 18 repositories exposed to both controls for the project but not for the period or the effort.
-We therefore read RQ2 as consistent with an effect of enforcement, not as proof of it.
+The results of RQ2 are therefore consistent with an effect of enforcement, but they do not establish it.
 Repositories that never migrated are censored at their last commit; censoring them at the collection date gives the same result.
 
 \textbf{External validity.}

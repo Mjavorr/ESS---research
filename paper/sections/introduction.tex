@@ -17,8 +17,8 @@ We use the two events as a natural contrast and ask when projects migrate (RQ1),
 We study a random sample of 498 established open-source repositories, 124 of which were exposed to at least one of the deprecations, and reconstruct from their full git history when each project stopped using the deprecated component, who made the change, and what it involved.
 Our main findings are:
 \begin{itemize}
-\item Warnings alone moved a minority. For the enforced deprecation, 57\% of the exposed projects migrated only after their CI had broken, and migrations followed the days of actual failure rather than the announced dates.
-\item The enforced cutoff led to faster and more complete migration than the withdrawn one: 85\% vs.\ 49\% of the exposed projects had migrated a year after the notice, and the difference holds within projects exposed to both.
-\item Migrations are manual work of maintainers. Dependency bots authored 4 of 133 migrations; their effect shows earlier, by keeping projects off old versions before a deprecation.
+\item For the enforced deprecation, 57\% of the exposed projects migrated only after their CI had broken. Weekly migration counts peak around the days of actual failure and show no change around the announced dates.
+\item A year after the notice, 85\% of the projects exposed to the enforced deprecation had migrated, compared with 49\% under the withdrawn one; the difference is also present within projects exposed to both.
+\item Dependency bots authored 4 of 133 migrations; the others were made by humans, mostly maintainers. Their effect may come earlier, by keeping projects on current versions before a deprecation is announced.
 \end{itemize}
 We make the scripts, data and manual checks available for replication (Section~\ref{sec:conclusion}).

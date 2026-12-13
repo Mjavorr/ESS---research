@@ -4,6 +4,6 @@ How a platform ends a deprecation, by enforcing the cutoff or by withdrawing it,
 We compare two GitHub Actions deprecations with different endings: the artifact actions v1--v3, switched off in 2024 (v1/v2) and, after three brownouts, in 2025 (v3), and the \texttt{set-output} workflow command, whose announced cutoff was postponed indefinitely.
 In a random sample of 498 established open-source repositories, 124 were exposed to at least one deprecation; we reconstructed from their history when, by whom and how each migrated.
 Under the enforced cutoff, 57\% of the exposed projects migrated only after their CI had broken, and migrations followed the days of actual failure rather than the announced dates; a year after the notice, 85\% had migrated, against 49\% under the withdrawn cutoff, a difference that also holds within projects exposed to both.
-No project characteristic reliably predicted timely migration, maintainers rather than dependency bots made the changes, and one in seven artifact migrations needed changes beyond a version bump because the new version behaved differently.
-Warnings alone move few projects; the first failure, and a cutoff that holds, move most.
+No project characteristic reliably predicted timely migration, the changes were made by maintainers rather than dependency bots, and one in seven artifact migrations needed changes beyond a version bump because the new version behaved differently.
+Our results indicate that deprecation warnings had a limited effect and that most projects migrated once their workflows failed and the cutoff remained in force.
 \end{abstract}

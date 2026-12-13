@@ -32,7 +32,7 @@ Not migrated & 9 & 15.8 & \\
 
 Fig.~\ref{fig:weekly} shows when the migrations happened.
 Artifact migrations trickle in after the notice and then pile up twice: in September~2024, when v1/v2 workflows started to fail, and around the v3 brownouts and cutoff, each time followed by a tail of repositories that repaired their CI weeks or months later.
-Neither announced date left a mark.
+We observe no increase in migrations around either announced date.
 Of the 35 repositories that used v1 or v2 at the notice and later dropped them, three did so before the announced cutoff of 30~June~2024 and four in the ten weeks during which the old versions still worked after it; eleven followed within two weeks of the first failure reports, and the remaining 17 later.
 Around the first announced v3 date, 30~November~2024, the v3 migrations show no increase either.
 The \so{} migrations follow the opposite shape: a burst in the first weeks after the notice, steady migration until the announced cutoff, and only a thin tail after GitHub postponed it.
@@ -43,13 +43,13 @@ The \so{} migrations follow the opposite shape: a burst in the first weeks after
 \caption{Migrations per calendar week. Dashed lines mark the key dates of each deprecation.}\label{fig:weekly}
 \end{figure*}
 
-\finding{1}{Warnings alone moved a minority of projects. For the enforced deprecation, 57\% of the exposed projects migrated only after their CI had broken, and migrations followed the days on which workflows actually failed, not the announced dates. For the withdrawn deprecation, migration happened mostly before the announced cutoff and nearly stopped after it was postponed.}
+\finding{1}{For the enforced deprecation, 33\% of the exposed projects migrated before any breakage and 57\% after their CI had failed. Migrations clustered around the days of actual failure, while the announced dates show no visible effect. For the withdrawn deprecation, most migrations occurred before the announced cutoff, and the pace dropped sharply after its postponement.}
 
 \subsection{RQ2: Does the way a deprecation ends matter?}\label{sec:rq2}
 
 Fig.~\ref{fig:km} and Table~\ref{tab:survival} compare how long repositories kept using the deprecated component.
 The \so{} curve falls faster at first: 19\% of the exposed repositories had migrated after 30~days, against 7\% for the artifact actions.
-The picture reverses once the first artifact workflows fail: the artifact curve drops steeply in September~2024 and again around the v3 brownouts and cutoff, while the \so{} curve flattens after the postponement.
+After the first artifact workflows failed, the order of the curves changed: the artifact curve drops steeply in September~2024 and again around the v3 brownouts and cutoff, while the \so{} curve flattens after the postponement.
 One year after the notice, 85\% of the artifact-exposed repositories had migrated, but only 49\% of the \so{}-exposed ones; the median time to migration was 224 and 384 days.
 The difference is significant (log-rank $\chi^2 = 12.8$, $p < 0.001$) and remains so when non-migrants are censored at the collection date instead of their last commit ($\chi^2 = 11.3$, $p < 0.001$).
 
@@ -76,9 +76,9 @@ Artifact actions & 224\,d & 6.7 & 13.3 & 43.3 & 84.8 & 93.5 \\
 
 The two events differ in more than their ending, so we also compare the 18 repositories that migrated away from both.
 Twelve of them took less time for the artifact actions than for \so{}, with a median difference of 296~days (Wilcoxon signed-rank, $p = 0.021$).
-The same projects, then, reacted faster to the deprecation that was enforced.
+Within these repositories, migration away from the enforced deprecation was therefore faster.
 
-\finding{2}{An enforced cutoff led to faster and more complete migration than a cutoff that was announced and then withdrawn (85\% vs.\ 49\% migrated within a year), also within the same projects. The withdrawn cutoff started faster but stalled once the threat disappeared.}
+\finding{2}{One year after the notice, 85\% of the projects exposed to the enforced deprecation had migrated, compared with 49\% under the withdrawn one. Projects exposed to both deprecations also migrated faster from the enforced one. Under the withdrawn cutoff, migration started earlier but slowed considerably after the postponement.}
 
 \subsection{RQ3: Which projects migrate in time?}\label{sec:rq3}
 
@@ -86,7 +86,7 @@ Projects that migrated before anything broke looked much like the others.
 None of the nine characteristics we compared differed significantly after Holm's correction (Table~\ref{tab:cox}).
 Two associations are suggestive.
 For the artifact actions, projects that migrated in time more often had Dependabot or Renovate configured (17\% vs.\ 3\%, $p = 0.039$ uncorrected) and had been somewhat more active in the six months before the notice (median 96 vs.\ 62 commits, $p = 0.060$); in the Cox model more prior activity went with faster migration (HR 1.14 per e-fold increase).
-For \so{}, projects with Dependabot or Renovate configured migrated faster (HR 2.39), although not a single \so{} migration was made by a bot (RQ4): the tools seem to mark projects that look after their CI rather than doing the work.
+For \so{}, projects with Dependabot or Renovate configured migrated faster (HR 2.39), although not a single \so{} migration was made by a bot (RQ4): this suggests that a configured dependency tool indicates projects that actively maintain their CI, while the migrations themselves are made by humans.
 For both events the effect of these tools also changes over time (Schoenfeld residuals correlate with time, $\rho \approx 0.5$), so the hazard ratio is only an average.
 Stars, contributors, age, the number of workflow files and the number of deprecated uses showed no association.
 
@@ -114,10 +114,10 @@ Dependabot or Renovate & 2.39 & 1.21--4.72 & 0.012 & 0.10 \\
 
 One observation qualifies these results.
 Only 5 of the 90 artifact-exposed repositories had Dependabot configured for GitHub Actions on the day of the notice.
-Version~4 had been available for four months by then, so most projects with Dependabot had already been moved to it automatically and were never exposed.
-Dependency bots thus act \emph{before} a deprecation, by keeping projects off outdated versions, which our design, conditioned on exposure, cannot capture.
+Version~4 had been available for four months by then, which suggests that most projects with Dependabot had already been moved to it automatically and were therefore not exposed; we did not check this on the repositories that were not exposed.
+If so, dependency bots act \emph{before} a deprecation, by keeping projects off outdated versions, which our design, conditioned on exposure, cannot capture.
 
-\finding{3}{No project characteristic reliably predicts timely migration. Prior activity and the use of dependency bots point in the expected direction but do not survive correction for multiple testing. Bots mainly keep projects from being exposed in the first place.}
+\finding{3}{None of the examined project characteristics was significantly associated with timely migration after correction for multiple testing. Prior activity and the use of dependency bots show associations in the expected direction. Only 5 of the 90 exposed projects used Dependabot for GitHub Actions, which suggests that such projects had mostly moved to v4 before the notice.}
 
 \subsection{RQ4: Who migrates?}\label{sec:rq4}
 
@@ -146,7 +146,7 @@ Their share was higher before anything broke than afterwards (artifact: 20\% vs.
 \end{tabular}
 \end{table}
 
-\finding{4}{Migrations are maintenance work done by maintainers, often pushed straight to the default branch. Bots contributed almost nothing once a project was exposed; contributors without a maintainer role authored a fifth of the migrations, somewhat more often before anything broke.}
+\finding{4}{Maintainers authored 79\% of the artifact migrations and 75\% of the \so{} migrations, and 41 of the 129 human migrations were pushed directly to the default branch. Bots authored four migrations, all before any breakage. Contributors without a maintainer role authored 16\% and 25\% of the migrations, respectively.}
 
 \subsection{RQ5: How do projects migrate, and what goes wrong?}\label{sec:rq5}
 
@@ -200,4 +200,4 @@ In three projects the runner environment was the obstacle: build containers with
 Three projects deliberately kept the old version for a while.
 For \so{} the problems came from the new syntax itself: values written with a wrong key or broken quoting (\texttt{ardupilot/ardupilot}, \texttt{lightspark/lightspark}), and multi-line values that the new file format accepts only with a delimiter (\texttt{lucide-icons/lucide}).
 
-\finding{5}{Most migrations were simple replacements, and most messages give no reason for them. When problems occurred, they came from behaviour changes of the new version (artifact actions) or from the new syntax (\so{}), and they explain part of the delay: a migration that needs workflow changes is not a one-line bump.}
+\finding{5}{Most migrations were one-to-one replacements, and most commit messages do not state a reason for the change. Problems occurred in 18\% of the artifact pairs, mainly due to behavior changes in v4, and in 11\% of the set-output pairs, due to the new syntax. Migrations that required further workflow changes may explain part of the delay.}

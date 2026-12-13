@@ -1,9 +1,9 @@
 \section{Conclusion}\label{sec:conclusion}
 
 We compared how open-source projects responded to two GitHub Actions deprecations that ended differently: one enforced, with brownouts, and one announced and then withdrawn.
-Under the enforced cutoff most projects migrated only once their workflows failed, but almost all of them eventually did; under the withdrawn cutoff projects started earlier, but half of them still used the deprecated command a year after the notice.
+Under the enforced cutoff, most projects migrated only after their workflows failed, and almost all of them had migrated within two years. Under the withdrawn cutoff, migration started earlier, but half of the exposed projects still used the deprecated command a year after the notice.
 No project characteristic reliably predicted timely migration, the work was done by maintainers rather than bots, and most migrations were simple replacements, with a minority that needed further changes because the replacement behaved differently.
-For platforms, the results suggest that the first failure, not the announcement, is what moves projects, and that a withdrawn cutoff should come with a new date.
+For platforms, the results suggest that actual failures prompt more migrations than announcements, and that postponing a cutoff without a new date appears to slow migration.
 Future work could extend the comparison to other deprecations of the same platform, such as the transitions between Node.js runtimes and the retirement of runner images, and to other CI services.
 
 \section*{Data Availability}

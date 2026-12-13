@@ -159,8 +159,9 @@ were then recorded for all human migrations (RQ4).
 - Stars, contributors, age and the number of occurrences show no effect.
 - The Dependabot/Renovate covariate violates the proportional-hazards assumption in both models
   (Schoenfeld residuals correlate with time, ρ ≈ 0.5), so its hazard ratio is only an average over time.
-- Only 5 of the 90 artifact-exposed repositories had Dependabot for Actions at the warning: projects
-  with it had mostly moved to v4 before the deprecation and were never exposed.
+- Only 5 of the 90 artifact-exposed repositories had Dependabot for Actions at the warning, which
+  suggests that projects with it had mostly moved to v4 before the deprecation (not checked on the
+  repositories that were not exposed).
 
 **RQ4, who migrates** (`results/sample_rq4_authors.tsv`):
 
